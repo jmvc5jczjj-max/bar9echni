@@ -9,4 +9,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "bar9echni-orders"
-database_id = "REMPLACE_PAR_LE_DATABASE_ID_CLOUDFLARE"
+database_id = "896b5524-13f8-42a2-84a1-bfbaa5e8d949"
