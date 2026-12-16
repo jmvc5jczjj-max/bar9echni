@@ -1,0 +1,12 @@
+name = "bar9echni"
+main = "src/index.js"
+compatibility_date = "2026-12-16"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bar9echni-orders"
+database_id = "REMPLACE_PAR_LE_DATABASE_ID_CLOUDFLARE"
