@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>BAR9ECHNI — Téléphone & Auto</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--orange:#ff7417;--white:#f7f7f7;--muted:#aaa;--line:#303030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#101010ee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-weight:900;font-size:25px;letter-spacing:1px}.logo span{color:var(--orange)}
+nav{display:flex;gap:22px;color:#ddd;font-size:14px}.cart{background:var(--orange);color:#111;border:0;border-radius:30px;padding:12px 17px;font-weight:800;cursor:pointer}
+.hero{padding:70px 0 55px;background:radial-gradient(ellipse at 80% 20%,#612a0d 0,transparent 40%),linear-gradient(115deg,#171717,#101010)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
+.eyebrow{color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;margin:16px 0}.hero p{color:#c7c7c7;line-height:1.7;max-width:520px}
+.cta{display:inline-block;margin-top:16px;background:var(--orange);color:#111;font-weight:900;padding:15px 22px;border-radius:8px}
+.hero-art{min-height:280px;border:1px solid #49301f;border-radius:22px;background:linear-gradient(135deg,#292929,#151515);display:grid;place-items:center;font-size:90px;position:relative;overflow:hidden}
+.hero-art:after{content:"BAR9ECHNI";position:absolute;bottom:18px;right:22px;font-size:12px;letter-spacing:5px;color:#777}
+section{padding:48px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+h2{font-size:30px;margin:8px 0}.muted{color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.category{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer}
+.category span{display:block;font-size:34px;margin-bottom:12px}.category small{display:block;color:var(--muted);font-weight:400;margin-top:6px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.tools input,.tools select{background:#1c1c1c;color:white;border:1px solid var(--line);border-radius:8px;padding:12px}
+.tools input{flex:1;min-width:190px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.product-img{height:165px;display:grid;place-items:center;background:linear-gradient(145deg,#292929,#171717);font-size:56px}
+.card-body{padding:14px}.tag{font-size:10px;color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.card h3{font-size:16px;margin:8px 0}.price{font-weight:900;font-size:18px;margin:10px 0}
+.add{width:100%;border:0;background:var(--orange);color:#111;padding:11px;border-radius:7px;font-weight:900;cursor:pointer}
+.note{border:1px solid #54351f;background:#21170f;color:#e9c7aa;padding:14px;border-radius:10px;font-size:13px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:10;justify-content:flex-end}.drawer{width:min(440px,100%);height:100%;background:#171717;padding:22px;overflow:auto}
+.drawer-top{display:flex;justify-content:space-between;align-items:center}.close{background:none;color:white;border:0;font-size:25px;cursor:pointer}
+.cart-row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-row button{background:none;border:0;color:var(--orange);cursor:pointer}
+.total{font-size:21px;font-weight:900;margin:20px 0}
+.order{display:grid;gap:10px}.order input,.order textarea{width:100%;padding:12px;border-radius:7px;border:1px solid var(--line);background:#222;color:white}
+.order button{background:var(--orange);border:0;border-radius:8px;padding:14px;font-weight:900;cursor:pointer}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,1fr)}nav{display:none}.hero{padding:48px 0}}
+@media(max-width:420px){.products{grid-template-columns:1fr 1fr}.product-img{height:130px}.card-body{padding:10px}.card h3{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">BAR9ECHNI<span>.TN</span></a>
+  <nav><a href="#home">Accueil</a><a href="#categories">Catégories</a><a href="#products">Boutique</a></nav>
+  <button class="cart" onclick="openCart()">Panier (<span id="count">0</span>)</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div><div class="eyebrow">Phone accessories • Auto style</div>
+    <h1>Ton téléphone.<br><span style="color:var(--orange)">Ton style.</span><br>Ta voiture.</h1>
+    <p>Découvre une sélection d’accessoires pour ton smartphone et pour personnaliser ton intérieur auto.</p>
+    <a class="cta" href="#products">Découvrir la boutique</a>
+  </div>
+  <div class="hero-art" aria-label="Illustration téléphone et voiture">📱　🚘</div>
+</div></section>
+<section id="categories"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Explore</div><h2>Nos catégories</h2></div></div>
+  <div class="categories">
+    <a class="category" href="#products" onclick="setCategory('Téléphone')"><span>📱</span>Accessoires téléphone<small>Coques, câbles, chargeurs et gadgets</small></a>
+    <a class="category" href="#products" onclick="setCategory('Auto')"><span>🚘</span>Accessoires & déco auto<small>Supports, LED et accessoires intérieur</small></a>
+  </div>
+</div></section>
+<section id="products"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">La sélection</div><h2>La boutique</h2></div><span class="muted" id="resultCount"></span></div>
+  <div class="tools"><input id="search" placeholder="Rechercher un produit..." oninput="renderProducts()"><select id="filter" onchange="renderProducts()"><option value="Tous">Toutes catégories</option><option value="Téléphone">Téléphone</option><option value="Auto">Auto</option></select></div>
+  <div class="note" style="margin-bottom:18px">Version de démonstration : noms, prix indicatifs et visuels temporaires. Remplace-les par tes vrais produits, photos et prix avant d’ouvrir les commandes.</div>
+  <div class="products" id="productsGrid"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><strong style="color:white">BAR9ECHNI.TN</strong><p>Accessoires téléphone & décoration auto.</p><p>Livraison : à confirmer selon ta zone et ton transporteur.</p><p>© <span id="year"></span> BAR9ECHNI — Boutique en préparation.</p></div></footer>
+
+<div class="overlay" id="overlay" onclick="if(event.target.id==='overlay')closeCart()"><div class="drawer">
+  <div class="drawer-top"><h2>Ton panier</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div><div class="total" id="total">Total : 0 DT</div>
+  <form class="order" onsubmit="sendOrder(event)">
+    <h3>Informations de commande</h3>
+    <input id="customer" placeholder="Nom et prénom" required>
+    <input id="phone" placeholder="Téléphone" required>
+    <input id="city" placeholder="Ville / gouvernorat" required>
+    <textarea id="address" placeholder="Adresse de livraison" rows="3" required></textarea>
+    <button type="submit">Commander via WhatsApp</button>
+    <small class="muted">Après enregistrement, WhatsApp s’ouvre avec le récapitulatif. Le client doit appuyer sur Envoyer.</small>
+  </form>
+</div></div>
+<script>
+const WHATSAPP_NUMBER = "21656069296"; // À compléter : indicatif 216 + numéro, sans + ni espaces.
+const products = [
+ {id:1,name:"Coque anti-choc",cat:"Téléphone",price:18,icon:"📱"},
+ {id:2,name:"Câble USB-C",cat:"Téléphone",price:12,icon:"🔌"},
+ {id:3,name:"Chargeur rapide",cat:"Téléphone",price:35,icon:"⚡"},
+ {id:4,name:"Support téléphone voiture",cat:"Auto",price:22,icon:"🚘"},
+ {id:5,name:"LED ambiance intérieur",cat:"Auto",price:45,icon:"💡"},
+ {id:6,name:"Écouteurs Bluetooth",cat:"Téléphone",price:49,icon:"🎧"},
+ {id:7,name:"Chargeur voiture USB",cat:"Auto",price:25,icon:"🔋"},
+ {id:8,name:"Organisateur voiture",cat:"Auto",price:29,icon:"🧰"}
+];
+let cart=[];
+function money(n){return n.toFixed(2)+" DT"}
+function renderProducts(){
+ const q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;
+ const list=products.filter(p=>(f==='Tous'||p.cat===f)&&p.name.toLowerCase().includes(q));
+ document.getElementById('resultCount').textContent=list.length+" produits";
+ document.getElementById('productsGrid').innerHTML=list.map(p=>`<article class="card"><div class="product-img">${p.icon}</div><div class="card-body"><div class="tag">${p.cat}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><button class="add" onclick="addToCart(${p.id})">Ajouter au panier</button></div></article>`).join('');
+}
+function setCategory(cat){document.getElementById('filter').value=cat;renderProducts()}
+function addToCart(id){const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({id,qty:1});updateCart()}
+function updateCart(){
+ document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{let p=products.find(z=>z.id===x.id);return `<div class="cart-row"><div><b>${p.name}</b><br><small>${money(p.price)} × ${x.qty}</small></div><button onclick="removeItem(${x.id})">Retirer</button></div>`}).join(''):'<p class="muted">Ton panier est vide.</p>';
+ let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);document.getElementById('total').textContent="Total : "+money(total);
+}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function openCart(){document.getElementById('overlay').style.display='flex';updateCart()}
+function closeCart(){document.getElementById('overlay').style.display='none'}
+async function sendOrder(e){
+ e.preventDefault(); if(!cart.length){alert('Ton panier est vide.');return}
+ const items=cart.map(x=>{const p=products.find(z=>z.id===x.id);return {name:p.name,category:p.cat,unit_price:p.price,quantity:x.qty}});
+ const total=items.reduce((s,x)=>s+x.unit_price*x.quantity,0);
+ const customer={customer_name:document.getElementById('customer').value.trim(),phone:document.getElementById('phone').value.trim(),city:document.getElementById('city').value.trim(),address:document.getElementById('address').value.trim(),items,total};
+ try{
+  const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(customer)});
+  const d=await r.json(); if(!r.ok)throw new Error(d.error||'Erreur');
+  const msg=`Commande BAR9ECHNI #${d.id}\n${items.map(x=>`${x.name} x${x.quantity} — ${money(x.unit_price*x.quantity)}`).join('\n')}\nTotal: ${money(total)}\nNom: ${customer.customer_name}\nTéléphone: ${customer.phone}\nVille: ${customer.city}\nAdresse: ${customer.address}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+  alert('Commande enregistrée. WhatsApp va s’ouvrir pour envoyer le message.');
+  cart=[];updateCart();e.target.reset();
+ }catch(err){alert('Erreur: '+err.message)}
+}
+document.getElementById('year').textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
+</body></html>
